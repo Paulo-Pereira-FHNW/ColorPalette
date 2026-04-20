@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AK Color Harmonizer Pro</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main id="appShell" class="app-shell view-wheel">
+      <nav id="rail" class="rail card" aria-label="Ansicht wechseln">
+        <button class="rail-brand" type="button" aria-hidden="true">AK</button>
+        <button class="rail-button is-active" type="button" data-view="wheel">Wheel</button>
+        <button class="rail-button" type="button" data-view="overview">PDF</button>
+        <button id="railToggle" class="rail-button rail-toggle" type="button" aria-label="Leiste einklappen">≡</button>
+      </nav>
+
+      <section id="wheelPanel" class="panel card wheel-panel">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">Color Wheel</p>
+            <h1>AK Color Harmonizer Pro</h1>
+            <p class="subtitle">Narrow rail, centered wheel, right-side controls und eine ruhige Overview wie ein PDF-Sheet.</p>
+          </div>
+        </header>
+
+        <div class="wheel-wrap">
+          <div class="wheel-frame">
+            <div class="wheel-radial"></div>
+            <div id="wheel" class="wheel">
+              <div id="wheelPalette" class="wheel-palette" aria-hidden="true"></div>
+              <svg id="overlay" class="overlay shape-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="sidebar" class="panel card sidebar">
+        <section class="sidebar-block">
+          <p class="eyebrow">Funktionen</p>
+          <div class="controls">
+            <label for="shapeSelect">Formauswahl</label>
+            <select id="shapeSelect">
+              <option value="triangle">Abgerundetes Dreieck</option>
+              <option value="quad">Abgerundetes Viereck</option>
+            </select>
+
+            <div class="drag-hint">Rotation per Drag direkt auf dem Wheel</div>
+          </div>
+        </section>
+
+        <section class="sidebar-block">
+          <h2>Erhaltene Farben</h2>
+          <ul id="receivedColors" class="list compact-list"></ul>
+        </section>
+
+        <section class="sidebar-block">
+          <h2>Empfohlene Rezepte</h2>
+          <div id="recommendations" class="recommendation-stack"></div>
+        </section>
+      </aside>
+
+      <section id="overviewPanel" class="panel card overview-panel" hidden>
+        <header class="overview-head">
+          <div>
+            <p class="eyebrow">Palette Overview</p>
+            <h2>Gesamte AK-Palette</h2>
+            <p class="subtitle">Gruppiert wie im PDF, sortiert von dunkel nach hell, mit der aktiven Hauptfarbe ganz oben.</p>
+          </div>
+        </header>
+
+        <div class="overview-main">
+          <div class="overview-main-card">
+            <span class="overview-main-label">Aktive Hauptfarbe</span>
+            <div id="overviewMainColor" class="overview-main-color"></div>
+          </div>
+          <div id="overviewGroups" class="overview-groups"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

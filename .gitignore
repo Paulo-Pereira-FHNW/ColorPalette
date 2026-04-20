@@ -1,0 +1,5 @@
+.venv/
+.venv-1/
+__pycache__/
+*.pyc
+.tmp_pdf_render/
